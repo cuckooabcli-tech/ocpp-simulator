@@ -3,10 +3,107 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
     <title>OCPP Simulator — LinkChargeHub</title>
+    <!--
+      启动画面与基础背景内联在这里：窗口创建时是隐藏的，
+      等 React 首帧提交后才由 Rust 侧 show()。
+      期间 WebView2 若已绘制，用户看到的是这块品牌启动画面，
+      而不是白屏（浅色）或黑屏（系统深色模式）。
+      这段 CSS 不依赖外部文件，避免首帧闪白。
+    -->
+    <style>
+      :root { color-scheme: light; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        background: #f4f8fc;
+        color: #14213d;
+        font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+      #root { height: 100%; }
+      .boot {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        background:
+          radial-gradient(1100px 520px at 50% -10%, #eaf6f4 0%, rgba(244, 248, 252, 0) 62%),
+          #f4f8fc;
+        user-select: none;
+      }
+      .boot-mark {
+        width: 76px;
+        height: 76px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #17c9a5 0%, #2e86f5 100%);
+        box-shadow: 0 14px 34px -12px rgba(46, 134, 245, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: boot-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .boot-mark svg { width: 44px; height: 44px; display: block; }
+      .boot-title {
+        margin-top: 20px;
+        font-size: 17px;
+        font-weight: 650;
+        letter-spacing: 0.2px;
+        animation: boot-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+      }
+      .boot-sub {
+        margin-top: 6px;
+        font-size: 13px;
+        color: #7b879e;
+        animation: boot-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+      }
+      .boot-bar {
+        margin-top: 22px;
+        width: 132px;
+        height: 3px;
+        border-radius: 99px;
+        background: #e2ecf6;
+        overflow: hidden;
+        animation: boot-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+      }
+      .boot-bar i {
+        display: block;
+        width: 42%;
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #17c9a5 0%, #2e86f5 100%);
+        animation: boot-slide 1.15s ease-in-out infinite;
+      }
+      @keyframes boot-in {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes boot-slide {
+        0% { transform: translateX(-105%); }
+        100% { transform: translateX(340%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-mark, .boot-title, .boot-sub, .boot-bar { animation: none; }
+        .boot-bar i { animation: none; width: 100%; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" id="boot">
+        <div class="boot-mark">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M37.2 6 L18.4 34.4 H30.2 L26.4 58 L45.6 29.2 H33.4 Z" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="boot-title">OCPP Simulator</div>
+        <div class="boot-sub">正在启动本地运行环境…</div>
+        <div class="boot-bar"><i></i></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

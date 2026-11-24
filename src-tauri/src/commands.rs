@@ -207,6 +207,19 @@ pub fn build_report(state: State<'_, AppState>, id: String, note: String) -> Res
 #[tauri::command]
 pub fn app_version() -> Result<String, String> { Ok(env!("CARGO_PKG_VERSION").to_string()) }
 
+/// 前端首帧提交后调用：把隐藏的主窗口显示出来。
+///
+/// 窗口在 tauri.conf.json 里是 `visible: false`，创建到首帧之间 WebView2 还在初始化，
+/// 这时显示窗口只能看到空白（浅色主题白屏、系统深色主题黑屏）。
+/// 由前端在 React 提交后主动调用本命令，把「能看见的时间」压缩到内容已就绪之后。
+#[tauri::command]
+pub fn window_ready(window: tauri::WebviewWindow) -> Result<(), String> {
+    window.show().map_err(|e| e.to_string())?;
+    // 首次启动时 Windows 可能把新窗口压在其它窗口下面，显式提到前台。
+    let _ = window.set_focus();
+    Ok(())
+}
+
 #[tauri::command]
 pub fn clear_frames(state: State<'_, AppState>, id: String) -> Result<(), String> {
     let mut sessions = state.sessions.lock().unwrap();

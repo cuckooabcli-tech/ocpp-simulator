@@ -3,5 +3,5 @@ members = ["src-tauri", "crates/ocpp-core"]
 resolver = "2"
 
 [workspace.package]
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
