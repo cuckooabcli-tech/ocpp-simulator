@@ -58,6 +58,15 @@ img { display: block; }
   user-select: none;
 }
 .brand { display: flex; align-items: center; gap: 10px; }
+/* 点击品牌区跳官网，行为跟网页版的 logo 一致 */
+.brand-link {
+  cursor: pointer; border-radius: 10px;
+  padding: 4px 8px; margin: -4px -8px;
+  transition: background .15s ease;
+}
+.brand-link:hover { background: rgba(46, 134, 245, .07); }
+.brand-link:active { background: rgba(46, 134, 245, .12); }
+.brand-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
 .brand img {
   width: 34px; height: 34px; border-radius: 9px;
   box-shadow: 0 3px 10px rgba(46, 134, 245, .3);
@@ -385,12 +394,25 @@ img { display: block; }
 /* ===== 底栏 ===== */
 .footer {
   flex: none;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 7px 20px;
   background: var(--surface); border-top: 1px solid var(--border);
   color: var(--muted); font-size: 11px;
   user-select: none;
 }
+.footer-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.footer-group > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.footer-dot {
+  flex: none; width: 3px; height: 3px; border-radius: 50%;
+  background: currentColor; opacity: .45;
+}
+.footer-link {
+  flex: none; background: none; border: 0; padding: 1px 0; margin: 0;
+  font: inherit; font-weight: 600; color: var(--primary); cursor: pointer;
+}
+.footer-link:hover { color: var(--primary-dark); text-decoration: underline; }
+.footer-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 3px; }
+.footer .ver { font-size: 11px; }
 
 /* ===== 弹层（官网 .modal）===== */
 .modal-mask {

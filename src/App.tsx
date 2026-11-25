@@ -83,6 +83,8 @@ const T = {
     wVersion: "常用协议版本？",
     wDone: "开始使用",
     settings: "偏好设置", about: "关于", checkUpdate: "检查更新",
+    site: "官网",
+    siteTitle: "在浏览器中打开 LinkChargeHub 官网",
     updateNone: "已是最新版本", updateFound: "发现新版本，是否前往下载？",
     smartHint: "纯软件 · 本地运行 · 不采集数据 · 无需注册",
     webviewHint: "需要 Windows 10 1803 或更高版本",
@@ -147,6 +149,8 @@ const T = {
     wVersion: "Which protocol do you use?",
     wDone: "Start using it",
     settings: "Preferences", about: "About", checkUpdate: "Check for updates",
+    site: "Website",
+    siteTitle: "Open the LinkChargeHub website in your browser",
     updateNone: "You're on the latest version", updateFound: "New version available. Open download page?",
     smartHint: "Software only · Runs locally · No data collected · No signup",
     webviewHint: "Requires Windows 10 1803 or newer",
@@ -158,10 +162,21 @@ const T = {
 const LEADS_API = "https://linkchargehub.com/api/leads";
 const UPDATE_URL = "https://linkchargehub.com/ocpp-tool/version.json";
 const DOWNLOAD_URL = "https://linkchargehub.com/en/ocpp-tool/";
+const SITE_URL: Record<Lang, string> = {
+  zh: "https://linkchargehub.com/zh-cn/",
+  en: "https://linkchargehub.com/en/",
+};
 const DEMO_URL = "https://linkchargehub.com/en/demo/";
 const WIZARD_KEY = "lch_ocpp_wizard_v1";
 
 // ---------------------------------------------------------------- 小工具
+/** 默认语言跟随系统：中文环境用中文，其余一律英文。
+ *  注意 navigator.languages 里可能混着 en-US 排第一，所以只认首选语言。 */
+function systemLang(): Lang {
+  const nav = (navigator.languages?.[0] || navigator.language || "en").toLowerCase();
+  return nav.startsWith("zh") ? "zh" : "en";
+}
+
 /** 帧时间戳只取 HH:MM:SS.mmm，与官网日志列一致 */
 function hhmmss(ts: string): string {
   if (!ts) return "";
@@ -197,8 +212,9 @@ function fullBody(f: Frame): string {
 
 // ---------------------------------------------------------------- App
 export default function App() {
-  const [lang, setLang] = useState<Lang>("zh");
+  const [lang, setLang] = useState<Lang>(systemLang);
   const s = T[lang];
+  const siteUrl = SITE_URL[lang];
   const [wizard, setWizard] = useState<boolean>(() => !localStorage.getItem(WIZARD_KEY));
   const [wMode, setWMode] = useState<Mode>("csms");
   const [wVersion, setWVersion] = useState<Version>("1.6");
@@ -233,6 +249,11 @@ export default function App() {
     setToast(msg);
     window.setTimeout(() => setToast(""), 3200);
   }, []);
+
+  // 让 html[lang] 跟着界面语言走（影响字体选择与断行策略）
+  useEffect(() => {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  }, [lang]);
 
   // 初始：应用版本 + 动作目录 + 偏好
   useEffect(() => {
@@ -413,7 +434,16 @@ export default function App() {
     <div className="app">
       {/* ================= 顶栏 ================= */}
       <header className="topbar">
-        <div className="brand">
+        <div
+          className="brand brand-link"
+          role="button"
+          tabIndex={0}
+          title={s.siteTitle}
+          onClick={() => openUrl(siteUrl).catch(() => {})}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openUrl(siteUrl).catch(() => {}); }
+          }}
+        >
           <img src={logoUrl} alt="LinkChargeHub" width={34} height={34} />
           <div className="brand-text">
             <strong className="brand-name">{s.title}</strong>
@@ -421,7 +451,9 @@ export default function App() {
           </div>
         </div>
         <div className="topbar-right">
-          <span className="ver">v{appVer}</span>
+          <button className="link-btn" onClick={() => openUrl(siteUrl).catch(() => {})} title={s.siteTitle}>
+            {s.site} ↗
+          </button>
           <button className="link-btn" onClick={doCheckUpdate}>{s.checkUpdate}</button>
           <span className="topbar-sep" />
           <button
@@ -716,8 +748,23 @@ export default function App() {
 
       {/* ================= 底栏 ================= */}
       <footer className="footer">
-        <span>{s.badge}</span>
-        <span>{s.webviewHint}</span>
+        <div className="footer-group">
+          <span>{s.badge}</span>
+          <span className="footer-dot" />
+          <button
+            className="footer-link"
+            onClick={() => openUrl(siteUrl).catch(() => {})}
+            title={s.siteTitle}
+            type="button"
+          >
+            linkchargehub.com ↗
+          </button>
+        </div>
+        <div className="footer-group">
+          <span>{s.webviewHint}</span>
+          <span className="footer-dot" />
+          <span className="ver">v{appVer}</span>
+        </div>
       </footer>
 
       {/* ================= 首次启动向导 ================= */}
