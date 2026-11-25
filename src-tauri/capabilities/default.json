@@ -11,7 +11,7 @@
     "core:app:allow-version",
     "dialog:allow-save",
     "dialog:allow-open",
-    "opener:allow-open-url",
+    "opener:default",
     "fs:allow-write-text-file",
     "fs:allow-read-text-file"
   ]

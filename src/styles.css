@@ -474,6 +474,8 @@ img { display: block; }
   background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px;
   font-size: 12.5px; z-index: 200; box-shadow: 0 12px 30px rgba(10, 25, 55, .28);
   max-width: 80vw; text-align: center;
+  /* 提示里可能带整条 URL，不加这条会横向溢出 */
+  word-break: break-all; line-height: 1.5;
 }
 
 /* ===== 窄窗兜底 ===== */

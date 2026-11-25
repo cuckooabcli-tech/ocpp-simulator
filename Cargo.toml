@@ -3,7 +3,7 @@ members = ["src-tauri", "crates/ocpp-core"]
 resolver = "2"
 
 [workspace.package]
-version = "0.1.5"
+version = "0.1.6"
 edition = "2021"
 
 # 发布包瘦身：实测 13.12 MB -> 9.02 MB（.text 少 31.8%，.rdata 少 29.1%）

@@ -85,6 +85,8 @@ const T = {
     settings: "偏好设置", about: "关于", checkUpdate: "检查更新",
     site: "官网",
     siteTitle: "在浏览器中打开 LinkChargeHub 官网",
+    siteFail: "没能调起系统浏览器，链接已复制到剪贴板，可粘贴到浏览器打开：",
+    siteFailNoCopy: "没能调起系统浏览器，请手动在浏览器打开：",
     updateNone: "已是最新版本", updateFound: "发现新版本，是否前往下载？",
     smartHint: "纯软件 · 本地运行 · 不采集数据 · 无需注册",
     webviewHint: "需要 Windows 10 1803 或更高版本",
@@ -151,6 +153,8 @@ const T = {
     settings: "Preferences", about: "About", checkUpdate: "Check for updates",
     site: "Website",
     siteTitle: "Open the LinkChargeHub website in your browser",
+    siteFail: "Couldn't launch your browser. The link was copied — paste it into a browser:",
+    siteFailNoCopy: "Couldn't launch your browser. Please open this link manually:",
     updateNone: "You're on the latest version", updateFound: "New version available. Open download page?",
     smartHint: "Software only · Runs locally · No data collected · No signup",
     webviewHint: "Requires Windows 10 1803 or newer",
@@ -249,6 +253,22 @@ export default function App() {
     setToast(msg);
     window.setTimeout(() => setToast(""), 3200);
   }, []);
+
+  // 打开外部链接。绝不能用 .catch(() => {}) 静默吞掉——opener 插件被 ACL 的
+  // URL scope 拒绝、或系统没注册默认浏览器时，用户只会觉得"点了没反应"。
+  // 失败就把地址复制到剪贴板并明确提示，至少让人有路可走。
+  const openExternal = useCallback(async (url: string) => {
+    try {
+      await openUrl(url);
+    } catch {
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      } catch {}
+      notify(`${copied ? s.siteFail : s.siteFailNoCopy} ${url}`);
+    }
+  }, [s, notify]);
 
   // 让 html[lang] 跟着界面语言走（影响字体选择与断行策略）
   useEffect(() => {
@@ -400,7 +420,7 @@ export default function App() {
       if (!res.ok) throw new Error();
       const data = await res.json();
       if (data.version && data.version !== appVer) {
-        if (window.confirm(s.updateFound)) await openUrl(data.url || DOWNLOAD_URL);
+        if (window.confirm(s.updateFound)) await openExternal(data.url || DOWNLOAD_URL);
       } else notify(s.updateNone);
     } catch { notify(s.updateNone); }
   };
@@ -439,9 +459,9 @@ export default function App() {
           role="button"
           tabIndex={0}
           title={s.siteTitle}
-          onClick={() => openUrl(siteUrl).catch(() => {})}
+          onClick={() => openExternal(siteUrl)}
           onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openUrl(siteUrl).catch(() => {}); }
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openExternal(siteUrl); }
           }}
         >
           <img src={logoUrl} alt="LinkChargeHub" width={34} height={34} />
@@ -451,7 +471,7 @@ export default function App() {
           </div>
         </div>
         <div className="topbar-right">
-          <button className="link-btn" onClick={() => openUrl(siteUrl).catch(() => {})} title={s.siteTitle}>
+          <button className="link-btn" onClick={() => openExternal(siteUrl)} title={s.siteTitle}>
             {s.site} ↗
           </button>
           <button className="link-btn" onClick={doCheckUpdate}>{s.checkUpdate}</button>
@@ -679,7 +699,7 @@ export default function App() {
                 <strong>{s.demoTitle}</strong>
                 <p>{s.demoDesc}</p>
               </div>
-              <button className="oct-btn primary sm" onClick={() => openUrl(DEMO_URL)} type="button">
+              <button className="oct-btn primary sm" onClick={() => openExternal(DEMO_URL)} type="button">
                 {s.demoBtn} ↗
               </button>
             </div>
@@ -753,7 +773,7 @@ export default function App() {
           <span className="footer-dot" />
           <button
             className="footer-link"
-            onClick={() => openUrl(siteUrl).catch(() => {})}
+            onClick={() => openExternal(siteUrl)}
             title={s.siteTitle}
             type="button"
           >
