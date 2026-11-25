@@ -3,5 +3,17 @@ members = ["src-tauri", "crates/ocpp-core"]
 resolver = "2"
 
 [workspace.package]
-version = "0.1.3"
+version = "0.1.4"
 edition = "2021"
+
+# 发布包瘦身：实测 13.12 MB -> 9.02 MB（.text 少 31.8%，.rdata 少 29.1%）
+# 代价是编译时间约 45s -> 2m40s；本工具主要是网络 IO，opt-level = "s" 对性能无影响。
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = "symbols"
+
+# 开发编译不再保留增量缓存（原来 target/debug/incremental 占 800 MB）
+[profile.dev]
+incremental = false

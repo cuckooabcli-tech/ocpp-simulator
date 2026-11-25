@@ -7,7 +7,10 @@ authors = ["LinkChargeHub"]
 
 [lib]
 name = "chargesimulator_lib"
-crate-type = ["staticlib", "cdylib", "rlib"]
+# 只做 Windows 桌面版：桌面二进制只需要 rlib。
+# 模板默认的 staticlib + cdylib 是给 iOS/Android 用的，本机构建时会额外产出
+# 122 MB 的 .lib 和 46 MB 的 .rlib，纯属浪费。以后真要做移动端再加回来。
+crate-type = ["rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
