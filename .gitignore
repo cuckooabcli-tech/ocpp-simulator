@@ -1,26 +1,53 @@
-# 依赖
+# ===== 依赖 =====
 node_modules/
+jspm_packages/
 
-# Rust 构建产物
+# ===== Rust 构建产物（体积很大，必须忽略）=====
 target/
 src-tauri/target/
 src-tauri/gen/
 
-# 前端构建产物
+# ===== 前端构建产物 =====
 dist/
+build/Release
+out
 
-# 日志
+# ===== 日志 =====
+logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+lerna-debug.log*
 
-# 环境变量
+# ===== 环境变量与本地配置 =====
 .env
 .env.*
+!.env.example
 
-# 编辑器与系统文件
+# ===== 运行时数据 / 测试覆盖率 =====
+pids
+*.pid
+*.seed
+*.pid.lock
+coverage
+*.lcov
+.nyc_output
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# ===== 缓存 =====
+*.tsbuildinfo
+.npm
+.eslintcache
+.stylelintcache
+.node_repl_history
+.cache
+.parcel-cache
+.vite/
+*.tgz
+
+# ===== 编辑器与系统文件 =====
 .vscode/*
 !.vscode/extensions.json
 .idea/
@@ -28,5 +55,5 @@ pnpm-debug.log*
 Thumbs.db
 Desktop.ini
 
-# 本地工具目录
+# ===== 本地工具目录 =====
 .workbuddy/
