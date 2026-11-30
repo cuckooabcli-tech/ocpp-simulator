@@ -1,7 +1,7 @@
 # OCPP 联调台
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%201803%2B-blue.svg)](https://github.com/cuckooabcli-tech/charge-simulator/releases)
+[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%201803%2B-blue.svg)](https://github.com/cuckooabcli-tech/ocpp-simulator/releases)
 
 **免费、本地运行的 OCPP 1.6J / 2.0.1 联调工具。免注册、不上云、不需要任何硬件。**
 
@@ -48,7 +48,7 @@
 
 ## 下载
 
-Windows 安装包发布在 [Releases 页面](https://github.com/cuckooabcli-tech/charge-simulator/releases)。
+Windows 安装包发布在 [Releases 页面](https://github.com/cuckooabcli-tech/ocpp-simulator/releases)。
 
 运行环境：Windows 10 1803 或更高版本（需要 WebView2）。
 
@@ -61,8 +61,8 @@ Windows 安装包发布在 [Releases 页面](https://github.com/cuckooabcli-tech
 - Windows 10 1803+（WebView2 运行环境）
 
 ```bash
-git clone https://github.com/cuckooabcli-tech/charge-simulator.git
-cd charge-simulator
+git clone https://github.com/cuckooabcli-tech/ocpp-simulator.git
+cd ocpp-simulator
 
 npm install
 

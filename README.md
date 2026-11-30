@@ -1,7 +1,7 @@
 # OCPP Simulator
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%201803%2B-blue.svg)](https://github.com/cuckooabcli-tech/charge-simulator/releases)
+[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%201803%2B-blue.svg)](https://github.com/cuckooabcli-tech/ocpp-simulator/releases)
 
 **A free, local OCPP 1.6J / 2.0.1 integration console. No signup, no cloud, no hardware required.**
 
@@ -48,7 +48,7 @@ No account, no telemetry, no cloud relay. Everything runs in a desktop window on
 
 ## Download
 
-Ready-to-run Windows installers are published on the [Releases page](https://github.com/cuckooabcli-tech/charge-simulator/releases).
+Ready-to-run Windows installers are published on the [Releases page](https://github.com/cuckooabcli-tech/ocpp-simulator/releases).
 
 Requirements: Windows 10 1803 or newer (WebView2 runtime).
 
@@ -61,8 +61,8 @@ Prerequisites:
 - Windows 10 1803+ for the WebView2 runtime
 
 ```bash
-git clone https://github.com/cuckooabcli-tech/charge-simulator.git
-cd charge-simulator
+git clone https://github.com/cuckooabcli-tech/ocpp-simulator.git
+cd ocpp-simulator
 
 npm install
 

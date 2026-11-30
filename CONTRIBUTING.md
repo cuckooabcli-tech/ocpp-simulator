@@ -31,8 +31,8 @@ If the problem only shows up with credentials or a private URL, use **Generate d
 ## Development
 
 ```bash
-git clone https://github.com/cuckooabcli-tech/charge-simulator.git
-cd charge-simulator
+git clone https://github.com/cuckooabcli-tech/ocpp-simulator.git
+cd ocpp-simulator
 npm install
 
 npm run dev          # frontend only, http://localhost:1420
