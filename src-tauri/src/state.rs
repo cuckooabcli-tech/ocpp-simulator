@@ -13,8 +13,13 @@ use tauri::{AppHandle, Emitter, Manager};
 use tokio::net::TcpListener;
 use tokio::sync::mpsc;
 use tokio_tungstenite::{
-    accept_async, connect_async,
-    tungstenite::{client::IntoClientRequest, http::HeaderValue, Message},
+    accept_hdr_async, connect_async,
+    tungstenite::{
+        client::IntoClientRequest,
+        handshake::server::{ErrorResponse, Request as WsRequest, Response as WsResponse},
+        http::HeaderValue,
+        Message,
+    },
 };
 
 pub static SEQ: AtomicU64 = AtomicU64::new(0);
@@ -110,7 +115,34 @@ pub async fn run_local_csms(app: AppHandle, id: String, port: u16) -> Result<(),
             Ok(v) => v,
             Err(e) => { sys_note(&st, &id, format!("接入失败: {}", e)); continue; }
         };
-        let ws = match accept_async(stream).await {
+        // 桩在握手时会声明子协议（Sec-WebSocket-Protocol: ocpp1.6 / ocpp2.0.1）。
+        // accept_async 不会把这个头回声给客户端，而按 RFC 6455 客户端有权因此判定握手失败 ——
+        // 实测 Node 内置 WebSocket 直接报 "Server did not respond with sent protocols"，
+        // 一部分真实桩同样会在这里断开，表现成"桩连不上本地 CSMS"。
+        // 所以改成 accept_hdr_async：客户端声明了 OCPP 子协议，就原样回一个。
+        let ws = match accept_hdr_async(stream, |req: &WsRequest, mut res: WsResponse| {
+            let offered = req
+                .headers()
+                .get_all("sec-websocket-protocol")
+                .iter()
+                .filter_map(|v| v.to_str().ok())
+                .flat_map(|v| v.split(','))
+                .map(str::trim)
+                .filter(|s| !s.is_empty());
+            for proto in offered {
+                let lower = proto.to_ascii_lowercase();
+                if lower == "ocpp1.6" || lower == "ocpp2.0.1" || lower == "ocpp2.1" {
+                    if let Ok(hv) = HeaderValue::from_str(proto) {
+                        res.headers_mut().insert("sec-websocket-protocol", hv);
+                    }
+                    break;
+                }
+            }
+            // 没声明子协议（多数手工调试脚本）就什么都不回，与原来的行为一致
+            Ok::<WsResponse, ErrorResponse>(res)
+        })
+        .await
+        {
             Ok(ws) => ws,
             Err(e) => { sys_note(&st, &id, format!("握手失败: {}", e)); continue; }
         };
