@@ -9,7 +9,9 @@
 
 [English](README.md) · [官网](https://linkchargehub.com/zh-cn/) · [在线 OCPP 测试](https://linkchargehub.com/zh-cn/ocpp-test/) · [在线演示](https://linkchargehub.com/zh-cn/demo/)
 
-![OCPP 联调台截图](screenshot.png)
+![本地 Mock CSMS 收到真实桩的 注册 → 鉴权 → 启动 → 电表 → 结束 报文](demo.gif)
+
+*本地 Mock CSMS 模式：桩连进来，每一帧连同原始 JSON 落在日志里 —— 几秒内 21 帧。*
 
 ---
 
@@ -105,6 +107,23 @@ crates/ocpp-core/    OCPP 帧编解码、动作目录、应答构造、脱敏
 - **你主动选择提交**的诊断报告。
 
 报告发送前会在本地脱敏：Basic 认证口令、刷卡 ID / 桩编号、URL 查询参数都会被遮盖。提交前你可以完整预览。
+
+## 当前状态
+
+v0.1.6，Windows x64。协议覆盖是有意做成"部分支持"，并且说实话：
+
+- **已覆盖** —— 两个版本的核心报文：注册、心跳、状态、鉴权、启停、电表、远程指令、配置读写、固件状态、安全事件、透传。
+- **未覆盖** —— 智能充电配置（SmartCharging profile）、证书管理、ISO 15118 即插即充。依赖这些能力的对接，本工具暂时答不了。
+
+补一个动作通常只是 `crates/ocpp-core/src/actions.rs` 加一条、再写一个应答体，是一个合适的第一个 PR。
+
+macOS / Linux 版计划中但尚未开工。协议核心与平台无关，差别只在打包。
+
+## 参与贡献
+
+提 issue 提供报文，和提 PR 一样有用 —— 具体见 [CONTRIBUTING.md](CONTRIBUTING.md)：一份有用的 bug 报告要包含什么、怎么跑测试、改哪一块代码。
+
+如果这个工具帮你省了一个下午，点个 star 能让更多做对接的工程师找到它。这就是全部的推广计划。
 
 ## 许可
 

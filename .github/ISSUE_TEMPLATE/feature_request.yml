@@ -1,0 +1,69 @@
+name: Feature request
+description: A missing action, field, profile or workflow
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Useful feature requests describe the **integration problem**, not the button you want.
+        "Show `current.offered` in the smart charging panel" is easy to say yes to;
+        "add SmartCharging support" is a quarter of work and needs the use case first.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Protocol coverage (missing action / field / profile)
+        - Mock CSMS behaviour
+        - Virtual charge point behaviour
+        - Frame log, filtering and export
+        - Diagnostic report and redaction
+        - Interface and translations
+        - Build, packaging or platform support
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem you are solving
+      description: What are you integrating against, and what does the current version stop you from checking?
+      placeholder: Our chargers send a MeterValues with multiple sampledValue entries per transaction. The log shows the raw JSON, but the self-check only counts one message, so we cannot tell whether all three phases arrived.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like to see
+      description: Concrete enough to implement. Naming the OCPP action and fields helps a lot.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: Protocol version this applies to
+      options:
+        - OCPP 1.6J
+        - OCPP 2.0.1
+        - Both
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do today instead
+      description: Workaround, another tool, or nothing at all. This decides how urgent the request really is.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This feature keeps the tool local (no cloud relay, no telemetry).
+          required: true

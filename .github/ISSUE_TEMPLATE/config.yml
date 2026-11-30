@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Online OCPP tester (no install)
+    url: https://linkchargehub.com/en/ocpp-test/
+    about: Public wss:// endpoint, runs in the browser — for checks that do not need your local network.
+  - name: Usage questions and setup help
+    url: https://linkchargehub.com/en/ocpp-tool/
+    about: Download, requirements, SmartScreen warnings and the online-vs-desktop comparison.
+  - name: Security issue
+    url: mailto:contact@linkchargehub.com
+    about: Please do not open a public issue for a vulnerability. Mail us and give a few days before disclosing.

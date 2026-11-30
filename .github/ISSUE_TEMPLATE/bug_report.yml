@@ -1,0 +1,87 @@
+name: Bug report
+description: A frame, an action or a session that does not behave the way OCPP says it should
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Two things make a bug report actionable: **which side the simulator is on**, and **the frames**.
+        Both are quick to give — the log can be exported from the toolbar next to the frame counter.
+
+        If credentials or a private URL are involved, use **Generate diagnostic report** in the app instead:
+        it masks Basic auth, charge point IDs and query parameters locally before anything is written.
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Which side is the simulator on?
+      options:
+        - Virtual charge point (connecting out to a CSMS)
+        - Local mock CSMS (a real charger connecting in)
+        - Both / not sure yet
+    validations:
+      required: true
+
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: Protocol version
+      options:
+        - OCPP 1.6J
+        - OCPP 2.0.1
+        - Other (say which in the description)
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: Simulator version
+      description: Bottom bar of the window, e.g. v0.1.6
+      placeholder: v0.1.6
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: One sentence. Quote the spec section or the action name if you have it.
+      placeholder: The CSMS should answer BootNotification with status Accepted, and the simulator should move to "connected".
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened
+      placeholder: The simulator shows CALLERROR NotSupported, and the session stays in IDLE.
+    validations:
+      required: true
+
+  - type: textarea
+    id: frames
+    attributes:
+      label: Frames
+      description: Export the log and attach it, or paste the 5–10 relevant lines. Keep the JSON structure — redact values, do not delete fields.
+      render: json
+      placeholder: |
+        [2,"3f2a","BootNotification",{"chargePointVendor":"...","chargePointModel":"..."}]
+        [3,"3f2a",{"status":"Rejected","currentTime":"...","interval":300}]
+    validations:
+      required: true
+
+  - type: input
+    id: other-end
+    attributes:
+      label: The other end
+      description: CSMS product and version, or charger make/model and firmware. Say "cannot share" if you cannot — that is fine.
+      placeholder: SteVe 3.x / Alpitronic HYC150 fw 3.4
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Network setup (TLS, proxy, subprotocol), whether it worked before, screenshots.
+    validations:
+      required: false

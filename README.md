@@ -9,7 +9,9 @@ Verify every frame between a charge point and a CSMS on your own machine — bef
 
 [简体中文](README.zh-CN.md) · [Website](https://linkchargehub.com/en/) · [Online OCPP tester](https://linkchargehub.com/en/ocpp-test/) · [Live demo](https://linkchargehub.com/en/demo/)
 
-![OCPP Simulator screenshot](screenshot.png)
+![A mock CSMS receiving BootNotification, Authorize, StartTransaction, MeterValues and StopTransaction from a charger](demo.gif)
+
+*Local mock CSMS mode: a charger connects in, every frame lands in the log with its raw JSON — 21 frames in a few seconds.*
 
 ---
 
@@ -105,6 +107,23 @@ The app runs locally and makes no network calls by default. The only outbound re
 - the diagnostic report **you** choose to submit.
 
 Before a report is sent, the text is redacted locally — Basic auth credentials, ID tags / charge point IDs and URL query parameters are masked. You can preview the whole thing before deciding.
+
+## Status
+
+v0.1.6, Windows x64. Protocol coverage is deliberately partial, and honest about it:
+
+- **Covered** — the core message set for both versions: boot, heartbeat, status, authorize, start/stop, meter values, remote commands, configuration read/write, firmware status, security events, data transfer.
+- **Not covered** — smart charging profiles, certificate management, and ISO 15118 Plug & Charge. If your integration depends on those, this tool will not answer them yet.
+
+Missing coverage is usually one entry in `crates/ocpp-core/src/actions.rs` plus a response body, which makes it a reasonable first pull request.
+
+macOS and Linux builds are planned but not started. The protocol core is platform-independent; only packaging differs.
+
+## Contributing
+
+Bug reports and frame dumps are as valuable as patches — see [CONTRIBUTING.md](CONTRIBUTING.md) for what a useful report contains, how to run the tests, and which parts of the tree to touch.
+
+If this tool saved you an afternoon, a star helps other integration engineers find it. That is the entire growth plan.
 
 ## License
 
